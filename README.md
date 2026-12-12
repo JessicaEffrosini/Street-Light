@@ -1,6 +1,6 @@
-## Name
+## Name: L JESSICA EFFOSINI
 
-## Register No
+## Register No: 212224110026
 
 ## Exp no:
 
@@ -104,10 +104,45 @@ In audio compressors, this property is applicable.
 * Energy-saving lighting systems
 
 ## Program
+```
+int sensorPin = A0; 
+int sensorValue = 0; 
+int percentage;
+int darkValue=4095;
+int brightValue=0;
 
-## Circuit Diagram
+void setup() 
+{
+Serial.begin(9600); 
+pinMode(13, OUTPUT);
+pinMode(sensorPin,INPUT);
+}
+void loop() 
+{
+  sensorValue = analogRead(sensorPin);
+  percentage = map(sensorValue, darkValue, brightValue, 0, 100);
+
+  Serial.print("OUTPUT: sensor value ");
+  Serial.print(sensorValue); 
+  Serial.println(percentage); 
+  delay(500);
+  if(percentage<=40)
+  {
+  digitalWrite(13, HIGH);  
+  delay(500);
+  }
+  else
+  {
+  digitalWrite(13, LOW);  
+  delay(500);
+  }
+}
+```
+
+
 
 ## Output
+<img width="1600" height="720" alt="image" src="https://github.com/user-attachments/assets/8eaaf6c1-4d4a-48b6-8b02-f6a4c5d3a420" />
 
 ## Result
 
